@@ -20,7 +20,7 @@ public class PetController {
         this.petService = petService;
     }
 
-    @GetMapping("/mypets")
+    @GetMapping
     public ApiResponse<List<PetResponse>>mypets(
             @AuthenticationPrincipal Jwt jwt
             ){
