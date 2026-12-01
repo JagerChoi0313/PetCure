@@ -1,13 +1,14 @@
 package com.petcure.backend.controller;
 
 import com.petcure.backend.common.ApiResponse;
+import com.petcure.backend.duo.pet.CreatePetRequest;
 import com.petcure.backend.duo.pet.PetResponse;
 import com.petcure.backend.service.PetService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -30,5 +31,16 @@ public class PetController {
         List<PetResponse> pets = petService.getCurrentPetInfo(userId);
 
         return ApiResponse.success(pets);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ApiResponse<PetResponse>createPet(
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody CreatePetRequest request
+            ){
+        Long userId = Long.valueOf(jwt.getSubject());
+        return ApiResponse.success(petService.createPet(userId,request));
+
     }
 }
