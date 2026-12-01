@@ -119,7 +119,7 @@ public class PetService {
         pet.setStatus(1);
 
         //把用户提交的资料填进这只新宠物
-        pet.setName(request.getSpecies());
+        pet.setName(request.getName());
         pet.setSpecies(request.getSpecies());
         pet.setBreed(request.getBreed());
         pet.setBirthday(request.getBirthday());
