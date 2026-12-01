@@ -1,7 +1,10 @@
 package com.petcure.backend.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.petcure.backend.duo.pet.CreatePetRequest;
 import com.petcure.backend.duo.pet.PetResponse;
+import com.petcure.backend.duo.user.UserProfileResponse;
 import com.petcure.backend.entity.Pet;
 import com.petcure.backend.entity.USER;
 import com.petcure.backend.exception.BusinessException;
@@ -9,9 +12,11 @@ import com.petcure.backend.mapper.PetMapper;
 import com.petcure.backend.mapper.USERMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class PetService {
@@ -68,5 +73,76 @@ public class PetService {
         }
 
         return result;
+    }
+
+
+
+
+
+    //列表和新增共用一套字段映射
+    private PetResponse toResponse(Pet pet){
+        return new PetResponse(
+                pet.getId(),
+                pet.getName(),
+                pet.getSpecies(),
+                pet.getBreed(),
+                pet.getSex(),
+                pet.getBirthday(),
+                pet.getBirthday_estimated(),
+                pet.getAvatar_url(),
+                pet.getColor(),
+                pet.getNeutered_status()
+        );
+    }
+
+    private void requireUserId(Long userId){
+        if (userId == null || userId <= 0){
+            throw new BusinessException(
+                    HttpStatus.UNAUTHORIZED,
+                    "UNAUTHORIZED",
+                    "登录状态无效，请重新登录"
+            );
+        }
+    }
+
+    //新建宠物档案
+    @Transactional
+    public PetResponse createPet(
+            Long userId,
+            CreatePetRequest request
+    ){
+        requireUserId(userId);
+
+        //主人来自登录身份。档案创建时为正常状态，宠物ID由数据库生成
+        Pet pet = new Pet();
+        pet.setUser_id(userId);
+        pet.setStatus(1);
+
+        //把用户提交的资料填进这只新宠物
+        pet.setName(request.getSpecies());
+        pet.setSpecies(request.getSpecies());
+        pet.setBreed(request.getBreed());
+        pet.setBirthday(request.getBirthday());
+        pet.setColor(request.getColor());
+        pet.setArrival_date(request.getArrivalDate());
+        pet.setRemark(request.getRemark());
+
+        //请求省略这些字段，沿用pet表约定的默认值0
+        pet.setSex(Objects.requireNonNullElse(request.getSex(),0));
+        pet.setBirthday_estimated(Objects.requireNonNullElse(request.getBirthdayEstimated(),0));
+        pet.setNeutered_status(Objects.requireNonNullElse(request.getNeuteredStatus(),0));
+
+        //插入成功后，用MyBatis-Plus将数据生成的主键回填到pet.id
+        int insertedRows = petMapper.insert(pet);
+        if (insertedRows != 1 || pet.getId() == null){
+            throw new BusinessException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "PET_CREATE_FAILED",
+                    "创建宠物档案失败"
+            );
+        }
+
+        return toResponse(pet);
+
     }
 }
