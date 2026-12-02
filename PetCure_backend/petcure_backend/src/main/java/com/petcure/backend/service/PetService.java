@@ -3,6 +3,7 @@ package com.petcure.backend.service;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.petcure.backend.duo.pet.CreatePetRequest;
+import com.petcure.backend.duo.pet.PetDetailResponse;
 import com.petcure.backend.duo.pet.PetResponse;
 import com.petcure.backend.duo.user.UserProfileResponse;
 import com.petcure.backend.entity.Pet;
@@ -14,6 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -143,6 +145,42 @@ public class PetService {
         }
 
         return toResponse(pet);
+
+    }
+
+    public PetDetailResponse getPetDetail(Long userId,Long petId){
+
+        requireUserId(userId);
+
+       LambdaQueryWrapper<Pet> query = new LambdaQueryWrapper<>();
+       query.eq(Pet::getId,petId)
+               .eq(Pet::getUser_id,userId);
+
+       Pet pet = petMapper.selectOne(query);
+       if (pet == null){
+           throw new BusinessException(
+                   HttpStatus.UNAUTHORIZED,
+                   "UNAUTHORIZED",
+                   "未找到该宠物档案"
+           );
+       }
+
+
+        return new PetDetailResponse(
+                pet.getId(),
+                pet.getName(),
+                pet.getSpecies(),
+                pet.getBreed(),
+                pet.getSex(),
+                pet.getBirthday(),
+                pet.getBirthday_estimated(),
+                pet.getAvatar_url(),
+                pet.getColor(),
+                pet.getNeutered_status(),
+                pet.getRemark(),
+                pet.getArrival_date()       
+        );
+
 
     }
 }
