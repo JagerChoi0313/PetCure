@@ -55,4 +55,16 @@ public class PetController {
 
         return ApiResponse.success(detail);
     }
+
+    @PutMapping("/{petId}")
+    public ApiResponse<PetDetailResponse> updatePet(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable("petId")Long petId,
+            @Valid @RequestBody PetProfileRequest request
+    ){
+            Long userId = Long.valueOf(jwt.getSubject());
+            PetDetailResponse detail = petService.updatePet(userId,petId,request);
+            return ApiResponse.success(detail);
+
+    }
 }
