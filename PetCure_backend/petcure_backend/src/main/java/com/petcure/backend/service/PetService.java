@@ -159,8 +159,8 @@ public class PetService {
        Pet pet = petMapper.selectOne(query);
        if (pet == null){
            throw new BusinessException(
-                   HttpStatus.UNAUTHORIZED,
-                   "UNAUTHORIZED",
+                   HttpStatus.NOT_FOUND,
+                   "PET_NOT_FOUND",
                    "未找到该宠物档案"
            );
        }
