@@ -2,20 +2,16 @@ package com.petcure.backend.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.petcure.backend.duo.pet.CreatePetRequest;
+import com.petcure.backend.duo.pet.PetProfileRequest;
 import com.petcure.backend.duo.pet.PetDetailResponse;
 import com.petcure.backend.duo.pet.PetResponse;
-import com.petcure.backend.duo.user.UserProfileResponse;
 import com.petcure.backend.entity.Pet;
-import com.petcure.backend.entity.USER;
 import com.petcure.backend.exception.BusinessException;
 import com.petcure.backend.mapper.PetMapper;
-import com.petcure.backend.mapper.USERMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -111,7 +107,7 @@ public class PetService {
     @Transactional
     public PetResponse createPet(
             Long userId,
-            CreatePetRequest request
+            PetProfileRequest request
     ){
         requireUserId(userId);
 
@@ -181,6 +177,35 @@ public class PetService {
                 pet.getArrival_date()       
         );
 
+
+    }
+
+
+    @Transactional
+    public PetDetailResponse updatePet(Long userId,Long petId,PetProfileRequest request){
+                requireUserId(userId);
+
+               new LambdaUpdateWrapper<Pet>()
+                       .eq(Pet::getId,petId)
+                       .eq(Pet::getUser_id,userId);
+
+                int updatePetRows = petMapper.update(
+                        null,
+                        new LambdaUpdateWrapper<Pet>()
+                                .eq(Pet::getId,petId)
+                                .set(Pet::getName,request.getName())
+                                .set(Pet::getSpecies,request.getSpecies())
+                                .set(Pet::getBreed,request.getBreed())
+                                .set(Pet::getSex,request.getSex())
+                                .set(Pet::getBirthday,request.getBirthday())
+                                .set(Pet::getBirthday_estimated,request.getBirthdayEstimated())
+                                .set(Pet::getColor,request.getColor())
+                                .set(Pet::getNeutered_status,request.getNeuteredStatus())
+                                .set(Pet::getArrival_date,request.getArrivalDate())
+                                .set(Pet::getRemark,request.getRemark())
+                );
+
+              return getPetDetail(userId,petId);
 
     }
 }

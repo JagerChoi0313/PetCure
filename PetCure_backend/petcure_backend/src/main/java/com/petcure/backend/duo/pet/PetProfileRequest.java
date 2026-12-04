@@ -9,7 +9,7 @@ import java.time.ZoneId;
 
 @Getter
 @Setter
-public class CreatePetRequest {
+public class PetProfileRequest {
 
 
     @NotBlank(message = "宠物名字不能为空")

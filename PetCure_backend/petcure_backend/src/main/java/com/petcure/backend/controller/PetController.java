@@ -1,7 +1,7 @@
 package com.petcure.backend.controller;
 
 import com.petcure.backend.common.ApiResponse;
-import com.petcure.backend.duo.pet.CreatePetRequest;
+import com.petcure.backend.duo.pet.PetProfileRequest;
 import com.petcure.backend.duo.pet.PetDetailResponse;
 import com.petcure.backend.duo.pet.PetResponse;
 import com.petcure.backend.service.PetService;
@@ -38,7 +38,7 @@ public class PetController {
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<PetResponse>createPet(
             @AuthenticationPrincipal Jwt jwt,
-            @Valid @RequestBody CreatePetRequest request
+            @Valid @RequestBody PetProfileRequest request
             ){
         Long userId = Long.valueOf(jwt.getSubject());
         return ApiResponse.success(petService.createPet(userId,request));
