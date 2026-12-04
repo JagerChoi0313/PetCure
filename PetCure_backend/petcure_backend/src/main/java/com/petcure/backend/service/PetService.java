@@ -185,14 +185,10 @@ public class PetService {
     public PetDetailResponse updatePet(Long userId,Long petId,PetProfileRequest request){
                 requireUserId(userId);
 
-               new LambdaUpdateWrapper<Pet>()
-                       .eq(Pet::getId,petId)
-                       .eq(Pet::getUser_id,userId);
+            LambdaUpdateWrapper<Pet> update = new LambdaUpdateWrapper<>();
 
-                int updatePetRows = petMapper.update(
-                        null,
-                        new LambdaUpdateWrapper<Pet>()
-                                .eq(Pet::getId,petId)
+                          update.eq(Pet::getId,petId)
+                                  .eq(Pet::getUser_id,userId)
                                 .set(Pet::getName,request.getName())
                                 .set(Pet::getSpecies,request.getSpecies())
                                 .set(Pet::getBreed,request.getBreed())
@@ -202,8 +198,9 @@ public class PetService {
                                 .set(Pet::getColor,request.getColor())
                                 .set(Pet::getNeutered_status,request.getNeuteredStatus())
                                 .set(Pet::getArrival_date,request.getArrivalDate())
-                                .set(Pet::getRemark,request.getRemark())
-                );
+                                .set(Pet::getRemark,request.getRemark());
+
+            petMapper.update(null,update);
 
               return getPetDetail(userId,petId);
 
