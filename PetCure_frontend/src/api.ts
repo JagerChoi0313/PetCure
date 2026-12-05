@@ -30,6 +30,23 @@ export type RegisterRequest = {
     email:string | null
 }
 
+
+//定义一只宠物的数据类型
+export type PetSummary = {
+
+  id:number,
+  name:string,
+  species:string,
+  breed:string,
+  sex:number | null
+  birthday:string | null
+  birthdayEstimated:number | string
+  avatarUrl:string | null
+  color:string | null
+  neuteredStatus:number | null
+}
+
+
 export class ApiError extends Error {
   public readonly status: number
 
@@ -114,9 +131,17 @@ export function getErrorMessage(error: unknown) {
 
 export type ProfileUpdate = Pick<UserProfile,
   'nickname' | 'gender' | 'birthday' | 'occupation' | 'city' | 'bio'>
-export type ContactUpdate = { currentPassword: string; phone: string | null; email: string | null }
+
+
+  export type ContactUpdate = { currentPassword: string; phone: string | null; email: string | null }
+
+
 export type PasswordUpdate = { currentPassword: string; newPassword: string; confirmPassword: string }
+
+
 type FileUploadResponse = { fileId: number; mimeType: string; sizeBytes: number }
+
+
 
 function jsonPut(token: string, data: unknown): RequestInit {
   return {
@@ -126,17 +151,27 @@ function jsonPut(token: string, data: unknown): RequestInit {
   }
 }
 
+
+
+
 export function updateUserProfile(token: string, data: ProfileUpdate) {
   return request<UserProfile>('/api/users/me/profile', jsonPut(token, data))
 }
+
+
+
 
 export function updateUserContact(token: string, data: ContactUpdate) {
   return request<UserProfile>('/api/users/me/contact', jsonPut(token, data))
 }
 
+
+
 export function updateUserPassword(token: string, data: PasswordUpdate) {
   return request<null>('/api/users/me/password', jsonPut(token, data))
 }
+
+
 
 export function uploadAvatar(token: string, file: File) {
   const body = new FormData()
@@ -146,9 +181,13 @@ export function uploadAvatar(token: string, file: File) {
   })
 }
 
+
+
 export function setUserAvatar(token: string, fileId: number) {
   return request<UserProfile>('/api/users/me/avatar', jsonPut(token, { fileId }))
 }
+
+
 
 export async function getAvatarBlob(token: string, path: string, signal?: AbortSignal) {
   if (!/^\/api\/files\/[1-9]\d*\/content$/.test(path)) {
@@ -166,4 +205,13 @@ export async function getAvatarBlob(token: string, path: string, signal?: AbortS
     throw new ApiError('后端没有返回有效的头像图片', response.status)
   }
   return response.blob()
+}
+
+
+//获取宠物列表的函数
+export function getMyPets(token:String,signal?:AbortSignal){
+  return request<PetSummary[]>('api/pets',{
+    headers:{Authorization:`Bear ${ token}`},
+    signal,
+  })
 }
