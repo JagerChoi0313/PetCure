@@ -9,6 +9,7 @@ import com.petcure.backend.entity.Pet;
 import com.petcure.backend.exception.BusinessException;
 import com.petcure.backend.mapper.PetMapper;
 import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.metadata.HsqlTableMetaDataProvider;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -150,7 +151,8 @@ public class PetService {
 
        LambdaQueryWrapper<Pet> query = new LambdaQueryWrapper<>();
        query.eq(Pet::getId,petId)
-               .eq(Pet::getUser_id,userId);
+               .eq(Pet::getUser_id,userId)
+                .eq(Pet::getStatus, 1);
 
        Pet pet = petMapper.selectOne(query);
        if (pet == null){
@@ -189,6 +191,7 @@ public class PetService {
 
                           update.eq(Pet::getId,petId)
                                   .eq(Pet::getUser_id,userId)
+                                  .eq(Pet::getStatus,1)
                                 .set(Pet::getName,request.getName())
                                 .set(Pet::getSpecies,request.getSpecies())
                                 .set(Pet::getBreed,request.getBreed())
