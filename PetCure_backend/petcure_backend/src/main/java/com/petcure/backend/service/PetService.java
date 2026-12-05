@@ -205,4 +205,25 @@ public class PetService {
               return getPetDetail(userId,petId);
 
     }
+
+    @Transactional
+    public void archivePet(Long userId,Long petId){
+        requireUserId(userId);
+
+        LambdaUpdateWrapper<Pet> update = new LambdaUpdateWrapper<>();
+        update.eq(Pet::getId,petId)
+                .eq(Pet::getUser_id,userId)
+                .eq(Pet::getStatus,1)
+                .set(Pet::getStatus,0);
+
+        int updatedRows = petMapper.update(null,update);
+
+        if (updatedRows==0){
+            throw new BusinessException(
+                    HttpStatus.NOT_FOUND,
+                    "PET_NOT_FOUND",
+                    "未找到可归档的宠物档案"
+            );
+        }
+    }
 }
