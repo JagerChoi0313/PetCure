@@ -67,4 +67,14 @@ public class PetController {
             return ApiResponse.success(detail);
 
     }
+
+    @DeleteMapping("{petId}")
+    public ApiResponse<Void> archivePet(
+            @AuthenticationPrincipal Jwt jwt,       //这里不需要@RequestBody。归档只需要知道“谁在操作”和“归档哪只宠物”。前者从JWT读取，后者从URL读取
+            @PathVariable("petId") Long petId       //不用接收detail。petService.archivePet返回Void。它执行成功后，Controller直接调用项目里已有的无参ApiResponse.success()向前端返回200OK，'data'为null
+    ){
+            Long userId = Long.valueOf(jwt.getSubject());
+            petService.archivePet(userId,petId);
+            return ApiResponse.success();
+    }
 }
