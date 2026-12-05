@@ -40,7 +40,7 @@ export type PetSummary = {
   breed:string,
   sex:number | null
   birthday:string | null
-  birthdayEstimated:number | string
+  birthdayEstimated:number | null
   avatarUrl:string | null
   color:string | null
   neuteredStatus:number | null
@@ -209,9 +209,9 @@ export async function getAvatarBlob(token: string, path: string, signal?: AbortS
 
 
 //获取宠物列表的函数
-export function getMyPets(token:String,signal?:AbortSignal){
-  return request<PetSummary[]>('api/pets',{
-    headers:{Authorization:`Bear ${ token}`},
+export function getMyPets(token:string,signal?:AbortSignal){
+  return request<PetSummary[]>('/api/pets',{
+    headers:{Authorization:`Bearer ${ token}`},
     signal,
   })
 }
