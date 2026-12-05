@@ -215,3 +215,30 @@ export function getMyPets(token:string,signal?:AbortSignal){
     signal,
   })
 }
+
+export type PetDetail = PetSummary & {
+  arrivalDate: string | null
+  remark: string | null
+}
+
+export type PetProfile = Omit<PetDetail, 'id' | 'avatarUrl'>
+
+export function getPet(token: string, id: string, signal?: AbortSignal) {
+  return request<PetDetail>(`/api/pets/${id}`, {
+    headers: { Authorization: `Bearer ${token}` }, signal,
+  })
+}
+
+export function createPet(token: string, data: PetProfile) {
+  return request<PetSummary>('/api/pets', { ...jsonPut(token, data), method: 'POST' })
+}
+
+export function updatePet(token: string, id: string, data: PetProfile) {
+  return request<PetDetail>(`/api/pets/${id}`, jsonPut(token, data))
+}
+
+export function archivePet(token: string, id: string) {
+  return request<null>(`/api/pets/${id}`, {
+    method: 'DELETE', headers: { Authorization: `Bearer ${token}` },
+  })
+}

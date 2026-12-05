@@ -1,4 +1,5 @@
 import './personal-center.css'
+import { PetList } from './PetList'
 import { Paw, ProfileIcon } from './ProfileIcons'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import {
@@ -80,6 +81,9 @@ function Avatar({ path, onSessionEnded }: {
   return <img src={source} alt="当前头像" width={96} height={96}
     style={{ objectFit: 'cover' }} onError={() => setError('头像无法显示')} />
 }
+
+
+
 
 export default function PersonalCenter({
   user, onUserChange, onSessionEnded, onLogout, loggingOut, logoutMessage,
@@ -352,6 +356,8 @@ export default function PersonalCenter({
                 </dl>
                 <div className="pc-bio"><h2>个人简介</h2><div className="pc-bio-text"><span aria-hidden="true">“</span><p>{user.bio || '还没有填写个人简介，点击“编辑资料”介绍一下自己吧。'}</p></div><div className="pc-bio-paws" aria-hidden="true"><Paw /><Paw /></div></div>
               </section>
+              
+              <PetList onSessionEnded={onSessionEnded} />
               <div className="pc-motto"><Paw /><p>把平凡的小日子，过成温柔的陪伴。</p><span aria-hidden="true">♡</span></div>
             </div>
           </div>

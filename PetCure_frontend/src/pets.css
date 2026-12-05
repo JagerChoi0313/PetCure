@@ -1,0 +1,23 @@
+.pet-list-heading, .pet-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.pet-page {
+  box-sizing: border-box;
+  max-width: 48rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.25rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.pet-page fieldset, .pet-page label { display: grid; gap: .35rem; }
+.pet-page fieldset { gap: .85rem; padding: 1rem; min-width: 0; }
+.pet-page :is(input, select, textarea) { min-width: 0; font: inherit; padding: .35rem; }
+.pet-page .pet-checkbox { display: flex; align-items: center; }
+.pet-page dl { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1rem; }
+.pet-page dd { margin: 0; white-space: pre-wrap; }
+.pet-page [role="alert"] { color: #9b332e; }

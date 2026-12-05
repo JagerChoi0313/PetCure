@@ -2,6 +2,9 @@ import AuthLayout from './AuthLayout'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import PersonalCenter from './PersonalCenter'
 import RegisterForm from './RegisterForm'
+import { Link, Route, Routes } from 'react-router'
+import PetPage from './PetPage'
+import { PetList } from './PetList'
 import {
   ApiError,
   clearToken,
@@ -151,9 +154,17 @@ export default function App() {
 
   if (user) {
     return (
-      <PersonalCenter key={user.id} user={user} onUserChange={setUser}
+      <Routes>
+        <Route path="/" element={<PersonalCenter key={user.id} user={user} onUserChange={setUser}
         onSessionEnded={handleSessionEnded} onLogout={handleLogout}
-        loggingOut={submitting} logoutMessage={message} />
+        loggingOut={submitting} logoutMessage={message} />} />
+        <Route path="/pets" element={<main className="pet-page"><Link to="/">返回个人中心</Link>
+          <PetList onSessionEnded={handleSessionEnded} /></main>} />
+        <Route path="/pets/new" element={<PetPage mode="new" onSessionEnded={handleSessionEnded} />} />
+        <Route path="/pets/:petId" element={<PetPage mode="detail" onSessionEnded={handleSessionEnded} />} />
+        <Route path="/pets/:petId/edit" element={<PetPage mode="edit" onSessionEnded={handleSessionEnded} />} />
+        <Route path="*" element={<main className="pet-page"><h1>页面不存在</h1><Link to="/">返回个人中心</Link></main>} />
+      </Routes>
     )
   }
 
