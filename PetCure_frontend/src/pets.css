@@ -21,3 +21,46 @@
 .pet-page dl { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1rem; }
 .pet-page dd { margin: 0; white-space: pre-wrap; }
 .pet-page [role="alert"] { color: #9b332e; }
+
+/* 个人主页中的宠物档案卡片，也供独立宠物列表使用。 */
+.pc-pets { padding: 24px 26px; }
+.pet-list-title { display: flex; align-items: baseline; gap: 16px; min-width: 0; }
+.pet-list-count { font-size: 13px; color: #7d8477; white-space: nowrap; }
+.pet-add-link { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; min-height: 40px; border: 1px solid #648260; border-radius: 11px; color: #4b6b47; background: #fffdfa; text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.pet-add-link > span { font-size: 24px; line-height: 1; font-weight: 400; }
+.pet-add-link:hover { background: #edf2e6; }
+.pet-add-link:focus-visible, .pet-summary-card:focus-visible { outline: 3px solid #efa565; outline-offset: 4px; }
+.pet-card-grid { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pet-card-grid li { min-width: 0; }
+.pet-summary-card { position: relative; display: flex; align-items: center; gap: 14px; min-height: 136px; padding: 18px 30px 30px 16px; border: 1px solid #e8dac3; border-radius: 16px; background: #fcf8ef; color: #30492c; text-decoration: none; transition: background .18s, border-color .18s, box-shadow .18s; }
+.pet-summary-card:hover { background: #f6f4e8; border-color: #aaba96; box-shadow: 0 4px 12px #4351350a; }
+.pet-summary-info { min-width: 0; }
+.pet-summary-info h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; }
+.pet-summary-info p { margin: 0; font-size: 13px; color: #737c68; overflow-wrap: anywhere; }
+.pet-card-arrow { position: absolute; right: 15px; top: 50%; transform: translateY(-65%); font: 30px/1 Georgia, serif; color: #66855d; }
+.pet-card-caption { position: absolute; bottom: 10px; right: 16px; color: #75836b; font-size: 11px; }
+.pet-portrait { position: relative; width: 76px; height: 76px; flex: 0 0 76px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: #f6e6ce; border: 3px solid #fffdf5; color: #c89b69; }
+.pet-portrait > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pet-portrait > svg { width: 34px; height: 34px; }
+.pet-portrait-illustration { width: 100%; height: 100%; background-image: url('/images/profile-pets.png'); background-repeat: no-repeat; background-size: 235% auto; }
+.pet-portrait-cat .pet-portrait-illustration { background-position: 19% 44%; }
+.pet-portrait-dog .pet-portrait-illustration { background-position: 83% 40%; }
+.pet-list-message { padding: 22px 0 4px; color: #77836e; font-size: 14px; }
+.pet-list-error { color: #a2563e; }
+.pet-list-empty { display: flex; align-items: center; gap: 16px; padding: 22px; margin-top: 20px; border: 1px dashed #d8d5bc; border-radius: 14px; background: #faf8f0; }
+.pet-empty-paw { color: #d8a574; font-size: 38px; line-height: 1; }
+.pet-list-empty p { margin: 0; font-size: 14px; color: #526849; }
+.pet-list-empty div > span { font-size: 12px; color: #87907b; }
+@media (prefers-reduced-motion: reduce) { .pet-summary-card { transition: none; } }
+@media (max-width: 1000px) and (min-width: 761px) { .pet-card-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .pc-pets { padding: 22px; } }
+@media (max-width: 540px) {
+  .pc-pets { padding: 20px; }
+  .pet-list-heading { gap: 12px; }
+  .pet-list-title { gap: 8px; flex-wrap: wrap; }
+  .pet-list-count { font-size: 12px; }
+  .pet-card-grid { grid-template-columns: minmax(0, 1fr); }
+  .pet-summary-card { min-height: 122px; }
+  .pet-add-link { font-size: 12px; padding: 6px 10px; }
+  .pet-list-empty { padding: 18px 12px; }
+}

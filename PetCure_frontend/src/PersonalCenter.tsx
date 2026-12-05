@@ -235,7 +235,7 @@ export default function PersonalCenter({
   }
 
   return (
-    <div className="pc-page">
+    <div className={`pc-page${showDetails ? '' : ' pc-home'}`}>
       <header className="pc-header">
         <div className="pc-header-inner">
           <div className="pc-logo"><Paw /><span>PetCure</span></div>

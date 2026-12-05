@@ -184,3 +184,42 @@ body:has(.pc-page) { margin: 0; }
 }
 /* 保留完整的宠物轮廓，不因卡片变窄而裁切插画。 */
 .pc-identity-pets, .pc-decoration img { object-fit: contain; }
+
+/* 带“我的宠物”的主页：减少资料区留白，将宠物卡片放在主要视野内。 */
+.pc-home .pc-main { padding-top: 24px; }
+.pc-home .pc-breadcrumb { display: none; }
+.pc-home .pc-page-heading { justify-content: center; text-align: center; margin: 0 0 8px; padding: 4px 0 8px; }
+.pc-home .pc-page-heading h1 { font-size: clamp(28px, 3vw, 36px); }
+.pc-home .pc-heading-doodle { display: none; }
+.pc-home .pc-toolbar { margin-bottom: 12px; }
+.pc-home .pc-current::after { background: #efa565; }
+.pc-home .pc-overview-grid { grid-template-columns: minmax(240px, .85fr) minmax(0, 2.15fr); align-items: start; }
+.pc-home .pc-identity { padding: 28px 26px 0; }
+.pc-home .pc-identity-pets { width: calc(100% + 52px); margin-top: 30px; height: 152px; }
+.pc-home .pc-overview-content { gap: 16px; }
+.pc-home .pc-overview-card { padding: 24px 26px; flex: none; }
+.pc-home .pc-facts { padding: 22px 0; }
+.pc-home .pc-bio { min-height: 0; padding-top: 18px; }
+.pc-home .pc-bio h2 { font-size: 19px; }
+.pc-home .pc-bio-text { margin-top: 16px; padding-bottom: 6px; gap: 10px; }
+.pc-home .pc-bio-text p { font-size: 14px; line-height: 1.8; }
+.pc-home .pc-bio-text > span { font-size: 36px; }
+.pc-home .pc-bio-paws { display: none; }
+.pc-home .pc-motto { align-self: flex-end; padding: 12px 20px; border-radius: 24px; gap: 14px; }
+.pc-home .pc-motto p { padding-left: 14px; font-size: 13px; }
+@media (max-width: 1000px) {
+  .pc-home .pc-identity { padding-inline: 20px; }
+  .pc-home .pc-identity-pets { width: calc(100% + 40px); }
+}
+@media (max-width: 760px) {
+  .pc-home .pc-overview-grid { grid-template-columns: minmax(0, 1fr); }
+  .pc-home .pc-identity { padding-top: 24px; }
+  .pc-home .pc-identity-pets { height: 120px; margin-top: 16px; }
+  .pc-home .pc-overview-card { padding: 22px; }
+  .pc-home .pc-motto { align-self: stretch; }
+}
+@media (max-width: 440px) {
+  .pc-home .pc-overview-card { padding: 20px; }
+  .pc-home .pc-motto { padding: 12px 14px; gap: 10px; }
+  .pc-home .pc-motto p { font-size: 12px; }
+}

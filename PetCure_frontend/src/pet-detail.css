@@ -1,0 +1,106 @@
+/* 宠物详情展示页：复用个人中心配色，独立控制档案布局。 */
+.pd-page a { color: inherit; text-decoration: none; }
+.pd-page a:focus-visible { outline: 3px solid #efa565; outline-offset: 4px; }
+.pd-page .pc-current::after { background: #efa565; }
+.pd-home-link { margin-left: auto; font-size: 14px; color: #557e5d !important; }
+.pd-page .pc-breadcrumb a { color: #6b7e5f; }
+.pd-page .pc-breadcrumb a:hover, .pd-home-link:hover { text-decoration: underline; }
+.pd-page .pc-page-heading { margin-bottom: 28px; }
+.pd-page .pc-page-heading > a { white-space: nowrap; }
+.pd-layout { display: grid; grid-template-columns: minmax(230px, .9fr) minmax(0, 2fr); gap: 20px; align-items: start; }
+.pd-identity { background: #e5ead8; border: 1px solid #dce3ce; border-radius: 24px; padding: 26px 24px 0; display: flex; flex-direction: column; align-items: center; overflow: hidden; text-align: center; min-width: 0; }
+.pd-identity > .pet-portrait { width: 176px; height: 176px; flex-basis: 176px; border-width: 5px; }
+.pd-identity > .pet-portrait svg { width: 64px; height: 64px; }
+.pd-identity h2 { font-size: 32px; line-height: 1.4; margin: 18px 0 12px; overflow-wrap: anywhere; max-width: 100%; }
+.pd-identity h2::after { content: ''; display: block; height: 3px; width: 50px; background: #eeb17e; margin: 10px auto 0; border-radius: 4px; }
+.pd-species { color: #637255; font-size: 14px; overflow-wrap: anywhere; max-width: 100%; }
+.pd-sex { color: #8a613b; background: #f9ddbc; padding: 1px 16px; font-size: 12px; border-radius: 20px; margin-top: 10px; }
+.pd-edit { margin-top: 24px; width: 100%; }
+.pd-pets { width: calc(100% + 48px); height: 130px; object-fit: contain; mix-blend-mode: multiply; margin-top: 18px; }
+.pd-content { display: grid; gap: 16px; min-width: 0; }
+.pd-record, .pd-remark { padding: 26px 28px; }
+.pd-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; margin-top: 24px !important; }
+.pd-fields > div { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; align-items: baseline; min-width: 0; }
+.pd-fields dt { color: #7c806e; font-size: 14px; }
+.pd-fields dd { font-size: 16px; color: #34442b; overflow-wrap: anywhere; min-width: 0; }
+.pd-dates { padding-top: 22px; border-top: 1px solid #e2dac9; }
+.pd-estimated { display: inline-block; font-size: 11px; border: 1px solid #e3b083; color: #c08350; padding: 0 5px; border-radius: 5px; margin-left: 7px; vertical-align: middle; }
+.pd-remark { position: relative; }
+.pd-remark p { margin-top: 18px; padding-right: 36px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.9; }
+.pd-remark-paw { position: absolute; right: 22px; bottom: 24px; color: #edb77d; transform: rotate(-20deg); }
+.pd-remark-paw svg { width: 27px; height: 27px; }
+.pd-archive { display: flex; align-items: center; justify-content: flex-end; gap: 18px; padding-top: 2px; }
+.pd-archive p { color: #938674; font-size: 12px; }
+.pd-archive button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; color: #94633e; border: 1px solid #b59574; border-radius: 11px; padding: 8px 16px; min-height: 40px; white-space: nowrap; font-size: 14px; }
+.pd-archive button:hover:enabled { background: #f7ecdf; }
+.pd-archive button:disabled { opacity: .6; cursor: wait; }
+.pd-motto { display: flex; align-items: center; justify-content: center; gap: 16px; background: #f6eedf; border-radius: 16px; margin-top: 26px; padding: 14px; color: #697455; font-size: 14px; }
+.pd-motto > svg { color: #cf9f6a; }
+.pd-motto > span { color: #d9975e; font-size: 24px; line-height: 1; }
+.pd-message { background: #f2edde; padding: 18px 20px; border-radius: 14px; font-size: 14px; margin-bottom: 18px !important; }
+.pd-error { color: #a2573d; }
+@media (max-width: 1100px) {
+ .pd-fields { column-gap: 18px; }
+ .pd-fields > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (max-width: 760px) {
+ .pd-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+ .pd-identity { padding-top: 24px; }
+ .pd-identity > .pet-portrait { width: 136px; height: 136px; flex-basis: 136px; }
+ .pd-identity h2 { font-size: 28px; }
+ .pd-edit { max-width: 330px; }
+ .pd-pets { height: 110px; max-width: 340px; }
+ .pd-record, .pd-remark { padding: 22px; }
+ .pd-page .pc-page-heading { gap: 12px; margin-bottom: 22px; }
+ .pd-page .pc-page-heading > a { font-size: 12px; padding: 8px 10px; }
+ .pd-page .pc-page-heading p { max-width: 210px; }
+ .pd-home-link { font-size: 12px; }
+ .pd-archive { flex-wrap: wrap; gap: 10px; }
+ .pd-motto { font-size: 12px; gap: 10px; }
+}
+@media (max-width: 380px) {
+ .pd-page .pc-page-heading > a svg { display: none; }
+ .pd-page .pc-page-heading h1 { font-size: 25px; }
+ .pd-fields { gap: 18px 14px; }
+ .pd-fields dd { font-size: 14px; }
+ .pd-motto > span { display: none; }
+}
+.pd-page a.pc-primary { color: #fff; }
+
+/* 添加与编辑档案共用原表单，仅调整容器和控件外观。 */
+.pe-layout { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(240px, 1fr); gap: 22px; align-items: start; }
+.pe-form-card { padding: 26px 30px; }
+.pe-form-hint { font-size: 12px; color: #808571; margin-top: 14px !important; }
+.pe-form-card fieldset { border: 0; margin: 22px 0 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; }
+.pe-form-card legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.pe-form-card label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: #627259; min-width: 0; }
+.pe-form-card input:not([type='checkbox']), .pe-form-card select, .pe-form-card textarea { width: 100%; min-width: 0; border: 1px solid #cfcab9; border-radius: 10px; background: #fff; color: #30442b; font: inherit; font-size: 15px; padding: 9px 12px; height: 42px; }
+.pe-form-card textarea { height: 96px; min-height: 80px; resize: vertical; }
+.pe-form-card input:focus, .pe-form-card select:focus, .pe-form-card textarea:focus { outline: 3px solid #dfe8d4; border-color: #79956b; }
+.pe-form-card input[type='checkbox'] { width: 16px; height: 16px; accent-color: #557e5d; margin: 0; }
+.pe-form-card .pet-checkbox { flex-direction: row; align-items: center; grid-column: 1 / -1; font-size: 12px; padding: 10px 12px; background: #f7f6ed; border-radius: 8px; }
+.pe-form-card label:has(textarea) { grid-column: 1 / -1; }
+.pe-form-card button[type='submit'] { grid-column: 1 / -1; justify-self: start; padding: 10px 28px; min-height: 42px; background: #557e5d; color: #fff; border: 1px solid #557e5d; border-radius: 11px; font-size: 14px; font-weight: 600; }
+.pe-form-card button[type='submit']:hover:enabled { background: #436a4b; }
+.pe-form-card fieldset:disabled { opacity: .6; }
+.pe-cancel { margin-top: 14px; font-size: 13px; padding: 7px 20px; }
+.pe-aside { display: grid; gap: 18px; min-width: 0; }
+.pe-identity { padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pe-identity .pet-portrait { width: 112px; height: 112px; flex-basis: 112px; }
+.pe-identity h2 { font-size: 23px; margin: 14px 0 7px; overflow-wrap: anywhere; max-width: 100%; }
+.pe-identity h2::after { display: none; }
+.pe-identity p { font-size: 13px; color: #7b856d; overflow-wrap: anywhere; }
+.pe-tips { background: #e7ecd9; border-radius: 20px; padding: 24px 22px 0; overflow: hidden; }
+.pe-tips h2 { display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.pe-tips h2 svg { color: #cd9b66; }
+.pe-tips p { font-size: 13px; line-height: 1.85; color: #76816a; margin-top: 14px; }
+.pe-tips img { display: block; width: calc(100% + 44px); margin: 20px -22px 0; height: 125px; object-fit: contain; mix-blend-mode: multiply; }
+@media (max-width: 900px) { .pe-layout { grid-template-columns: minmax(0, 1fr); } .pe-aside { display: none; } }
+@media (max-width: 540px) {
+ .pe-form-card { padding: 22px 20px; }
+ .pe-form-card fieldset { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+ .pe-form-card input:not([type='checkbox']), .pe-form-card select, .pe-form-card textarea { font-size: 16px; }
+ .pe-page .pc-page-heading > a { font-size: 11px; padding: 7px; }
+ .pe-page .pc-page-heading > a svg { display: none; }
+ .pe-page .pc-page-heading h1 { font-size: 25px; }
+}
