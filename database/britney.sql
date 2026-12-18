@@ -11,11 +11,37 @@
  Target Server Version : 80045 (8.0.45)
  File Encoding         : 65001
 
- Date: 18/12/2026 11:59:25
+ Date: 18/12/2026 21:16:29
 */
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
+
+-- ----------------------------
+-- Table structure for feeding_record
+-- ----------------------------
+DROP TABLE IF EXISTS `feeding_record`;
+CREATE TABLE `feeding_record`  (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '饮食记录ID',
+  `pet_id` bigint UNSIGNED NOT NULL COMMENT '所属宠物ID',
+  `fed_at` datetime NOT NULL COMMENT '实际喂食时间',
+  `food_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '食物名称',
+  `food_category` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '食物分类编码',
+  `quantity` decimal(10, 2) NOT NULL COMMENT '投喂数量',
+  `unit` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '计量单位：g、ml、portion、piece',
+  `intake_status` tinyint UNSIGNED NOT NULL DEFAULT 0 COMMENT '进食情况：0未知，1全部吃完，2部分吃完，3未吃',
+  `remark` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '最后更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_feeding_pet_time`(`pet_id` ASC, `fed_at` ASC, `id` ASC) USING BTREE,
+  CONSTRAINT `fk_feeding_pet` FOREIGN KEY (`pet_id`) REFERENCES `pet` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `chk_feeding_category` CHECK (`food_category` in (_utf8mb4'MAIN_FOOD',_utf8mb4'SNACK',_utf8mb4'WET_FOOD',_utf8mb4'OTHER')),
+  CONSTRAINT `chk_feeding_food_name` CHECK (char_length(trim(`food_name`)) > 0),
+  CONSTRAINT `chk_feeding_intake_status` CHECK (`intake_status` in (0,1,2,3)),
+  CONSTRAINT `chk_feeding_quantity` CHECK (`quantity` > 0),
+  CONSTRAINT `chk_feeding_unit` CHECK (`unit` in (_utf8mb4'g',_utf8mb4'ml',_utf8mb4'portion',_utf8mb4'piece'))
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '宠物饮食记录表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Table structure for file
