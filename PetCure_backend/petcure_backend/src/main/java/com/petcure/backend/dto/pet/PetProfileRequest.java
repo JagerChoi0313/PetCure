@@ -1,4 +1,4 @@
-package com.petcure.backend.duo.pet;
+package com.petcure.backend.dto.pet;
 
 import jakarta.validation.constraints.*;
 import lombok.Getter;

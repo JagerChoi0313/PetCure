@@ -1,4 +1,4 @@
-package com.petcure.backend.duo.FeedingRecord;
+package com.petcure.backend.dto.FeedingRecord;
 
 import jakarta.validation.constraints.*;
 import lombok.Getter;

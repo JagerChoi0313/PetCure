@@ -1,4 +1,4 @@
-package com.petcure.backend.duo.user;
+package com.petcure.backend.dto.user;
 //修改联系方式，创建联系方式request
 
 import jakarta.validation.constraints.*;

@@ -3,7 +3,7 @@ package com.petcure.backend.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.petcure.backend.duo.user.*;
+import com.petcure.backend.dto.user.*;
 import com.petcure.backend.entity.FileMetadata;
 import com.petcure.backend.entity.USER;
 import com.petcure.backend.exception.BusinessException;

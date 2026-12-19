@@ -1,4 +1,4 @@
-package com.petcure.backend.duo.auth;
+package com.petcure.backend.dto.auth;
 //duo用于存放接口传输的数据对象,auth表示认证相关功能
 //RegisterRequest专门接收前端注册时提交的用户名、密码、确认密码、手机号和邮箱，并且检查数据是否符合要求
 

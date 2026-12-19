@@ -1,8 +1,8 @@
 package com.petcure.backend.service;
 
 import com.petcure.backend.config.FileStorageProperties;
-import com.petcure.backend.duo.file.FileContent;
-import com.petcure.backend.duo.file.FileUploadResponse;
+import com.petcure.backend.dto.file.FileContent;
+import com.petcure.backend.dto.file.FileUploadResponse;
 import com.petcure.backend.entity.FileMetadata;
 import com.petcure.backend.exception.BusinessException;
 import com.petcure.backend.mapper.FileMetadataMapper;

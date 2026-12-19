@@ -2,14 +2,13 @@ package com.petcure.backend.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.petcure.backend.duo.pet.PetProfileRequest;
-import com.petcure.backend.duo.pet.PetDetailResponse;
-import com.petcure.backend.duo.pet.PetResponse;
+import com.petcure.backend.dto.pet.PetProfileRequest;
+import com.petcure.backend.dto.pet.PetDetailResponse;
+import com.petcure.backend.dto.pet.PetResponse;
 import com.petcure.backend.entity.Pet;
 import com.petcure.backend.exception.BusinessException;
 import com.petcure.backend.mapper.PetMapper;
 import org.springframework.http.HttpStatus;
-import org.springframework.jdbc.core.metadata.HsqlTableMetaDataProvider;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

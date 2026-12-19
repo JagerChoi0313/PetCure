@@ -1,4 +1,4 @@
-package com.petcure.backend.duo.auth;
+package com.petcure.backend.dto.auth;
 //创建登录返回对象
 
 

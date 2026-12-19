@@ -7,9 +7,9 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 //可以使用代码new LambdaQueryWrapper<USER>()  .eq(USER::getUsername,"tom123")
 //因此我们不需要自己写完整的SQL，就可以通过Java代码构建查询条件
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.petcure.backend.duo.auth.LoginRequest;
-import com.petcure.backend.duo.auth.LoginResponse;
-import com.petcure.backend.duo.auth.RegisterRequest;
+import com.petcure.backend.dto.auth.LoginRequest;
+import com.petcure.backend.dto.auth.LoginResponse;
+import com.petcure.backend.dto.auth.RegisterRequest;
 //这是项目中的一个类，接收前端传过来的注册信息
 //为什么需要这个，因为前端注册时会发过来一些数据
 //如:{
@@ -39,7 +39,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
-import java.util.Objects;
 
 
 //这个注解用于标记业务层组件，意味着Spring自动管理这个类，并且可以把它注入到其他需要使用它的类中

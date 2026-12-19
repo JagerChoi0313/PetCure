@@ -1,9 +1,9 @@
 package com.petcure.backend.controller;
 
 import com.petcure.backend.common.ApiResponse;
-import com.petcure.backend.duo.auth.LoginRequest;
-import com.petcure.backend.duo.auth.LoginResponse;
-import com.petcure.backend.duo.auth.RegisterRequest;
+import com.petcure.backend.dto.auth.LoginRequest;
+import com.petcure.backend.dto.auth.LoginResponse;
+import com.petcure.backend.dto.auth.RegisterRequest;
 import com.petcure.backend.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

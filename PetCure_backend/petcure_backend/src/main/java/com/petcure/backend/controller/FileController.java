@@ -1,8 +1,8 @@
 package com.petcure.backend.controller;
 
 import com.petcure.backend.common.ApiResponse;
-import com.petcure.backend.duo.file.FileContent;
-import com.petcure.backend.duo.file.FileUploadResponse;
+import com.petcure.backend.dto.file.FileContent;
+import com.petcure.backend.dto.file.FileUploadResponse;
 import com.petcure.backend.service.FileStorageService;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
@@ -12,8 +12,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.awt.*;
 
 @RestController
 @RequestMapping("/api/files")

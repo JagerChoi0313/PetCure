@@ -1,14 +1,16 @@
-package com.petcure.backend.duo.pet;
-//点开某只宠物后的详情
+package com.petcure.backend.dto.pet;
 
 import lombok.AllArgsConstructor;
+//AllArgConstructor是Lombok提供的一个注解，它的作用是自动为类生成一个包含有所有成员变量的构造方法（Construtor）
+//它可以完成对final变量的初始化，所以下面的final不会报错
+//Java中，final修饰的成员变量必须在对象构造完成之前被初始化，并且初始化后不能再被赋值
 import lombok.Getter;
 
 import java.time.LocalDate;
 
 @Getter
 @AllArgsConstructor
-public class PetDetailResponse {
+public class PetResponse {
     private final Long id;//返回宠物id
 
     private final String name;//返回宠物名字
@@ -25,11 +27,9 @@ public class PetDetailResponse {
 
     private final String avatarUrl;//返回宠物头像
 
-    private final String color;//返回宠物颜色
+    private final String color;
 
-    private final Integer neuteredStatus;//返回宠物绝育状态
+    private final Integer neuteredStatus;
 
-    private final String remark;//返回宠物介绍
 
-    private final LocalDate arrivalDate;//返回宠物到家日期
 }

@@ -1,4 +1,4 @@
-package com.petcure.backend.duo.file;
+package com.petcure.backend.dto.file;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

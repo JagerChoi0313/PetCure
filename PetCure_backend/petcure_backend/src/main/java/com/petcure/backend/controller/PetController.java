@@ -1,9 +1,9 @@
 package com.petcure.backend.controller;
 
 import com.petcure.backend.common.ApiResponse;
-import com.petcure.backend.duo.pet.PetProfileRequest;
-import com.petcure.backend.duo.pet.PetDetailResponse;
-import com.petcure.backend.duo.pet.PetResponse;
+import com.petcure.backend.dto.pet.PetProfileRequest;
+import com.petcure.backend.dto.pet.PetDetailResponse;
+import com.petcure.backend.dto.pet.PetResponse;
 import com.petcure.backend.service.PetService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

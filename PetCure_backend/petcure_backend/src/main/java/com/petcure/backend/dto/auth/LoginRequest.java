@@ -1,4 +1,4 @@
-package com.petcure.backend.duo.auth;
+package com.petcure.backend.dto.auth;
 
 //登录只需要提交两个字段username和password
 

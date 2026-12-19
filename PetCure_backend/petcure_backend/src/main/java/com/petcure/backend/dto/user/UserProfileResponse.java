@@ -1,4 +1,4 @@
-package com.petcure.backend.duo.user;
+package com.petcure.backend.dto.user;
 //创建返回对象
 
 //USER表示数据库中的用户记录，包含密码哈希等内部数据

@@ -1,4 +1,4 @@
-package com.petcure.backend.duo.user;
+package com.petcure.backend.dto.user;
 
 
 import jakarta.validation.constraints.*;

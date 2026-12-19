@@ -1,4 +1,4 @@
-package com.petcure.backend.duo.FeedingRecord;
+package com.petcure.backend.dto.FeedingRecord;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
