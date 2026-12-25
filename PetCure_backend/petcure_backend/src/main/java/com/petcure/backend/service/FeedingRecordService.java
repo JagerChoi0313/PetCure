@@ -2,15 +2,13 @@ package com.petcure.backend.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.petcure.backend.dto.FeedingRecord.FeedingRecordResponse;
-import com.petcure.backend.dto.pet.PetResponse;
+import com.petcure.backend.entity.FeedingRecord;
 import com.petcure.backend.entity.Pet;
 import com.petcure.backend.exception.BusinessException;
 import com.petcure.backend.mapper.FeedingRecordMapper;
 import com.petcure.backend.mapper.PetMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class FeedingRecordService {
@@ -53,4 +51,21 @@ public class FeedingRecordService {
         return pet;
     }
 
+
+    private FeedingRecordResponse toResponse(FeedingRecord feedingRecord){
+        return new FeedingRecordResponse(
+                feedingRecord.getId(),
+                feedingRecord.getPet_id(),
+                feedingRecord.getFed_at(),
+                feedingRecord.getFood_name(),
+                feedingRecord.getFood_category(),
+                feedingRecord.getQuantity(),
+                feedingRecord.getUnit(),
+                feedingRecord.getIntake_status(),
+                feedingRecord.getRemark(),
+                feedingRecord.getCreated_at(),
+                feedingRecord.getUpdated_at()
+        );
+
+    }
 }
