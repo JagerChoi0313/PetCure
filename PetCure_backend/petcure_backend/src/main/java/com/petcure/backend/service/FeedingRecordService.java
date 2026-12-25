@@ -1,6 +1,7 @@
 package com.petcure.backend.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.petcure.backend.dto.FeedingRecord.FeedingRecordRequest;
 import com.petcure.backend.dto.FeedingRecord.FeedingRecordResponse;
 import com.petcure.backend.entity.FeedingRecord;
 import com.petcure.backend.entity.Pet;
@@ -9,6 +10,7 @@ import com.petcure.backend.mapper.FeedingRecordMapper;
 import com.petcure.backend.mapper.PetMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class FeedingRecordService {
@@ -66,6 +68,41 @@ public class FeedingRecordService {
                 feedingRecord.getCreated_at(),
                 feedingRecord.getUpdated_at()
         );
+
+    }
+
+    @Transactional
+    public FeedingRecordResponse createFeedingRecord(
+            Long userId,
+            Long petId,
+            FeedingRecordRequest request
+    ){
+        Pet pet = requireOwnedActivePet(userId,petId);
+
+        FeedingRecord feedingRecord = new FeedingRecord();
+
+        feedingRecord.setPet_id(pet.getId());
+        feedingRecord.setFed_at(request.getFedAt());
+        feedingRecord.setFood_name(request.getFoodName());
+        feedingRecord.setFood_category(request.getFoodCategory());
+        feedingRecord.setQuantity(request.getQuantity());
+        feedingRecord.setUnit(request.getUnit());
+        feedingRecord.setRemark(request.getRemark());
+
+        int insertedRows = feedingRecordMapper.insert(feedingRecord);
+
+        if (insertedRows != 1){
+            throw new BusinessException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "FEEDING_RECORD_CREATE_FAILED",
+                    "新增饮食记录失败"
+            );
+        }
+
+        //重新查询刚刚插入的数据
+        FeedingRecord savedRecord = feedingRecordMapper.selectById(feedingRecord.getId());
+
+        return toResponse(savedRecord);
 
     }
 }
